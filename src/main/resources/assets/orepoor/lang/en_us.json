@@ -1,0 +1,11 @@
+{
+  "orepoor.configuration.title": "OrePoor Configs",
+  "orepoor.configuration.section.orepoor.common.toml": "OrePoor Configs",
+  "orepoor.configuration.section.orepoor.common.toml.title": "OrePoor Configs",
+  "orepoor.configuration.noiseSizeOverworld": "Noise Size (Overworld)",
+  "orepoor.configuration.noiseSizeNether": "Noise Size (Nether)",
+  "orepoor.configuration.noiseSizeEnd": "Noise Size (End)",
+  "orepoor.configuration.deadzone": "Deadzone",
+  "orepoor.configuration.globalMultiplier": "Global Multiplier",
+  "orepoor.configuration.affectNonOres": "Affect Non-Ores"
+}
