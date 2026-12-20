@@ -74,12 +74,12 @@ public class OrePoor {
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
 
-        //NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(this);
     }
 
     // debug function to show the noisemap as stained glass in the sky
-//    @SubscribeEvent
-//    public void onServerStart(PlayerTickEvent.Post event) {
+    @SubscribeEvent
+    public void onServerStart(PlayerTickEvent.Post event) {
 //        if (!event.getEntity().isCrouching()) {
 //            return;
 //        }
@@ -95,42 +95,34 @@ public class OrePoor {
 //                BlockPos blockPos = new BlockPos(chunkPos.getBlockX(0) + x * chunk_size, initY, chunkPos.getBlockZ(0) + z * chunk_size);
 //
 //                int modifiedCount = Utils.getModifiedCount(seed, 10, blockPos, event.getEntity().level().dimension(), "test");
-//                if (modifiedCount > 0) {
-//                    Block DebugBlock;
-//                    if (modifiedCount > 25) {
-//                        DebugBlock = Blocks.WHITE_STAINED_GLASS;
-//                    }
-//                    else if (modifiedCount > 20) {
-//                        DebugBlock = Blocks.PURPLE_STAINED_GLASS;
-//                    }
-//                    else if (modifiedCount > 15) {
-//                        DebugBlock = Blocks.BLUE_STAINED_GLASS;
-//                    }
-//                    else if (modifiedCount > 10) {
-//                        DebugBlock = Blocks.GREEN_STAINED_GLASS;
-//                    }
-//                    else if (modifiedCount > 5) {
-//                        DebugBlock = Blocks.YELLOW_STAINED_GLASS;
-//                    }
-//                    else {
-//                        DebugBlock = Blocks.RED_STAINED_GLASS;
-//                    }
-//                    for (int xMod = 0; xMod < chunk_size; xMod++) {
-//                        for (int zMod = 0; zMod < chunk_size; zMod++) {
-//                            for (int yMod = 0; yMod < modifiedCount; yMod++) {
-//                                event.getEntity().level().setBlock(blockPos.offset(xMod, yMod, zMod), DebugBlock.defaultBlockState(), 0);
-//                            }
-//                        }
-//                    }
+//                Block DebugBlock;
+//                if (modifiedCount > 25) {
+//                    DebugBlock = Blocks.WHITE_STAINED_GLASS;
+//                }
+//                else if (modifiedCount > 20) {
+//                    DebugBlock = Blocks.PURPLE_STAINED_GLASS;
+//                }
+//                else if (modifiedCount > 15) {
+//                    DebugBlock = Blocks.BLUE_STAINED_GLASS;
+//                }
+//                else if (modifiedCount > 10) {
+//                    DebugBlock = Blocks.GREEN_STAINED_GLASS;
+//                }
+//                else if (modifiedCount > 5) {
+//                    DebugBlock = Blocks.YELLOW_STAINED_GLASS;
+//                }
+//                else if (modifiedCount > 0) {
+//                    DebugBlock = Blocks.RED_STAINED_GLASS;
 //                }
 //                else {
-//                    for (int xMod = 0; xMod < chunk_size; xMod++) {
-//                        for (int zMod = 0; zMod < chunk_size; zMod++) {
-//                            event.getEntity().level().setBlock(blockPos.offset(xMod, -1, zMod), Blocks.BLACK_STAINED_GLASS.defaultBlockState(), 0);
-//                        }
+//                    DebugBlock = Blocks.BLACK_STAINED_GLASS;
+//                }
+//                for (int xMod = 0; xMod < chunk_size; xMod++) {
+//                    for (int zMod = 0; zMod < chunk_size; zMod++) {
+//                        event.getEntity().level().setBlock(blockPos.offset(xMod, modifiedCount, zMod), DebugBlock.defaultBlockState(), 0);
 //                    }
 //                }
 //            }
 //        }
-//    }
+    }
 }

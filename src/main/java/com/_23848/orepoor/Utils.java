@@ -87,6 +87,7 @@ public class Utils {
         }
         noise_size = 1 / noise_size / 16.0; // from testing, a square of noise_size chunks should contain approximately 1 high region and 1 low region
 
+        //double multiplier = ((pos.getX() % (1 / noise_size)) * noise_size * 2 - 1) * 0.75;
         double multiplier = new SimplexNoise(new SingleThreadedRandomSource(noiseSeed)).getValue(pos.getX() * noise_size, pos.getZ() * noise_size); // This seems inefficient given each seed will be used multiple times; maybe the SimplexNoise could be cached?
         multiplier /= 0.75; // this makes most of the noise range look uniformly distributed, at the cost of making the edges go past ±1; this makes the below math much simpler
         double deadzone = Config.DEADZONE.getAsDouble(); // the percentage of the noise range where count = 0; with the above scaling, this is also approximately the portion of the world where this is the case
@@ -109,7 +110,7 @@ public class Utils {
             countAfter++;
         }
 
-        //OrePoor.LOGGER.info("Found count for feature {}! {} -> {} (multiplier {}, seed {})", featureNameDebug, baseCount, countAfter, multiplier, noiseSeed);
+        //OrePoor.LOGGER.info("{} count {} -> {} (multiplier {}, seed {})", featureNameDebug, baseCount, countAfter, multiplier, noiseSeed);
 
         return countAfter;
     }
