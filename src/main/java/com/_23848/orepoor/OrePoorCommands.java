@@ -116,7 +116,7 @@ public class OrePoorCommands {
                         for (int zMod = 0; zMod < step_size; zMod++) {
                             BlockPos newPos = blockPos.offset(xMod, modifiedCount, zMod);
                             level.setBlock(newPos, DebugBlock.defaultBlockState(), 2);
-                            OrePoor.LOGGER.info("placed block at {}", newPos);
+                            //OrePoor.LOGGER.info("placed block at {}", newPos);
                         }
                     }
                 }
