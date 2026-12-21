@@ -62,8 +62,8 @@ abstract class PlacedFeatureMixin {
     }
 
     @Unique
-    private @NotNull Stream<BlockPos> orePoor$modifiedCountPlacement(PlacementContext context, int seedModifier, int baseCount, BlockPos pos) {
-        long noiseSeed = context.getLevel().getSeed() + seedModifier;
+    private @NotNull Stream<BlockPos> orePoor$modifiedCountPlacement(PlacementContext context, int featureSeed, int baseCount, BlockPos pos) {
+        long noiseSeed = Utils.getWorldSpecificSeed(context.getLevel(), featureSeed);
         int countAfter = Utils.getModifiedCount(noiseSeed, baseCount, pos, context.getLevel().getLevel().dimension(), feature.getRegisteredName());
 
         if (countAfter <= 0) {

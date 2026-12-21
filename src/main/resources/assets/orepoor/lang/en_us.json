@@ -7,5 +7,8 @@
   "orepoor.configuration.noiseSizeEnd": "Noise Size (End)",
   "orepoor.configuration.deadzone": "Deadzone",
   "orepoor.configuration.globalMultiplier": "Global Multiplier",
-  "orepoor.configuration.affectNonOres": "Affect Non-Ores"
+  "orepoor.configuration.affectNonOres": "Affect Non-Ores",
+  "orepoor.commands.query.success": "Ore feature %s has multiplier %s",
+  "orepoor.commands.map.success": "Successfully generated map for ore feature %s",
+  "orepoor.commands.failure.not_ore": "%s is not an ore feature"
 }
