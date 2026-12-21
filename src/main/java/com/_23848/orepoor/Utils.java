@@ -72,6 +72,21 @@ public class Utils {
         return OptionalInt.empty();
     }
     public static int getModifiedCount(long noiseSeed, int baseCount, BlockPos pos, ResourceKey<Level> dimension, String featureNameDebug) {
+        double multiplier = getMultiplier(noiseSeed, pos, dimension);
+
+        int countAfter = (int) (baseCount * multiplier);
+        // convert fractional component into percentage chance
+        // the randomness here isn't very good, but this doesn't really matter anyway
+        if (new LegacyRandomSource(pos.asLong()).nextDouble() < baseCount * multiplier - countAfter) {
+            countAfter++;
+        }
+
+        //OrePoor.LOGGER.info("{} count {} -> {} (multiplier {}, seed {})", featureNameDebug, baseCount, countAfter, multiplier, noiseSeed);
+
+        return countAfter;
+    }
+
+    private static double getMultiplier(long noiseSeed, BlockPos pos, ResourceKey<Level> dimension) {
         // distribution of SimplexNoise values, tested on a 1000x1000 square grid: [573, 448, 399, 1207, 2103, 3326, 3976, 4086, 4169, 4232, 4388, 4533, 4724, 4942, 5193, 5887, 7259, 9153, 12653, 13650, 13214, 13209, 13469, 13161, 13738, 14040, 13355, 13565, 13842, 14149, 13917, 13321, 13156, 12982, 12822, 13384, 12867, 12976, 12693, 12954, 12983, 13386, 13411, 13828, 13461, 13335, 13150, 12746, 13160, 12834, 13637, 12782, 13460, 13223, 14026, 13865, 13901, 13620, 13922, 13479, 13247, 12946, 13220, 13016, 13327, 12920, 12694, 12816, 13113, 13105, 13409, 13001, 13229, 13071, 13847, 13371, 13435, 13987, 13520, 13421, 14017, 12557, 9759, 8394, 6660, 5771, 5521, 5197, 4864, 4733, 4537, 4428, 4385, 4245, 3515, 2420, 1008, 392, 414, 564]
         // note that this is non-uniform towards the edges of the range
 
@@ -103,15 +118,6 @@ public class Utils {
 
         multiplier *= Config.GLOBAL_MULTIPLIER.getAsDouble();
 
-        int countAfter = (int) (baseCount * multiplier);
-        // convert fractional component into percentage chance
-        // the randomness here isn't very good, but this doesn't really matter anyway
-        if (new LegacyRandomSource(pos.asLong()).nextDouble() < baseCount * multiplier - countAfter) {
-            countAfter++;
-        }
-
-        //OrePoor.LOGGER.info("{} count {} -> {} (multiplier {}, seed {})", featureNameDebug, baseCount, countAfter, multiplier, noiseSeed);
-
-        return countAfter;
+        return multiplier;
     }
 }
